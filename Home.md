@@ -4,6 +4,6 @@ Welcome to the 3dchameleon-klipper wiki!
 
 **Table of Contents:**
 * [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration)
-* 3dchameleon.cfg
 * [Utility G-Codes](https://github.com/3DCoded/3dchameleon-klipper/wiki/Utility-G%E2%80%90Codes)
+* 3dchameleon.cfg
 * Slicer Setup
