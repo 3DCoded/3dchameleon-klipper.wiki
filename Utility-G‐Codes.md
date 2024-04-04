@@ -1,0 +1,39 @@
+# Utility G-Codes
+
+3dchameleon-klipper provides several utility G-Codes to assist in controlling your Chameleon.
+
+**Utility G-Codes:**
+- `SET_CHAMELEON VALUE=` Sets the relay pin to `VALUE`, where `1` is on, and `0` is off
+- `UNLOAD_CHAMELEON TOOL=` Unloads the Chameleon at the provided `TOOL`, described more below, This is usually only used in the `TOOLCHANGE` macro
+- `LOAD_CHAMELEON` Loads the Chameleon, described more below
+- `PRESS_CHAMELEON DURATION=` Presses the chameleon pin for the provided `DURATION`
+- `PULSE_CHAMELEON PULSES=` Pulses the chameleon pin for the duration `PULSES * pulse_time` (`pulse_time` was set in [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration))
+
+**Debugging/Internal Use G-Codes:**
+- `UPDATE_CHAMELEON_SENSOR` Updates the Chameleon's filament sensors and saves the value internally
+- `QUERY_CHAMELEON_SENSOR` Queries the Chameleon's filament sensors, output in the form of `[x,x,x,x,x]`, where `x=1` means filament present, and `x=0` means filament not present. This returns a list in preparation for multiple filament sensor support.
+
+**How UNLOAD_CHAMELEON works:**
+1. "Press" the Chameleon relay pin
+2. Check if filament detected for `TOOL`
+3. Run `UPDATE_CHAMELEON_SENSOR`
+4. Check if more than `max_unload_time` has elapsed. If so, skip remaining steps and unload failed
+5. Wait 0.25s with `G4 P250`
+6. Repeat steps 2-5 until filament is not detected for `TOOL`
+7. Wait another `unload_time` with `G4 P` with `unload_time * 1000`
+8. "Release" the Chameleon relay pin
+
+**How LOAD_CHAMELEON works:**
+1. "Press" the Chameleon relay pin
+2. Check if filament detected for `TOOL`
+3. Run `UPDATE_CHAMELEON_SENSOR`
+4. Check if more than `max_load_time` has elapsed. If so, skip remaining steps and load failed
+5. Wait 0.25s with `G4 P250`
+6. Repeat steps 2-5 until filament is detected
+7. Wait another `load_time` with `G4 P` with `load_time * 1000`
+8. "Release" the Chameleon relay pin
+
+**On Unload/Load Failed**
+1. "Release" the Chameleon relay pin
+2. Display Unload/Load Failed with `M117`
+3. Pause with `PAUSE`
