@@ -3,7 +3,8 @@ Welcome to the 3dchameleon-klipper wiki!
 ### This Wiki is still under construction! Some pages may be incomplete or missing for now. If you have a question, please open an issue.
 
 **Table of Contents:**
-* Configuration
+* [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration)
 * Macros
+* 3dchameleon.cfg
 * Utility G-Codes
 * Slicer Setup
