@@ -6,5 +6,5 @@ Welcome to the 3dchameleon-klipper wiki!
 * [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration)
 * Macros
 * 3dchameleon.cfg
-* Utility G-Codes
+* [Utility G-Codes](https://github.com/3DCoded/3dchameleon-klipper/wiki/Utility-G%E2%80%90Codes)
 * Slicer Setup
