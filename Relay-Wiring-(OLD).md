@@ -1,3 +1,5 @@
+# This Page is Deprecated. See [wiring](https://github.com/3DCoded/3dchameleon-klipper/wiki/Wiring) for newer instructions that don't require a relay.
+
 # Relay Wiring
 
 ### To wire your relay to your 3DChameleon, follow this table:
@@ -15,7 +17,6 @@
 | - | - |
 | Limit Switch Data (Green) | Dupont (leave other end loose for now) |
 | 3DChameleon Data (Last remaining limit switch pin on 3DChameleon board) | Another dupont (leave other end loose for now) | 
-# This Page is Deprecated. See [wiring](https://github.com/3DCoded/3dchameleon-klipper/wiki/Wiring) for newer instructions that don't require a relay.
 
 
 **Limit Switch to Relay**
