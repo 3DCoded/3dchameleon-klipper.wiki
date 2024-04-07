@@ -8,6 +8,7 @@
 - `LOAD_CHAMELEON` Loads the Chameleon, described more below
 - `PRESS_CHAMELEON DURATION=` Presses the chameleon pin for the provided `DURATION`
 - `PULSE_CHAMELEON PULSES=` Pulses the chameleon pin for the duration `PULSES * pulse_time` (`pulse_time` was set in [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration))
+- `RESET_CHAMELEON` Rapidly pulses the chameleon pin twice to reset the state to be ready for a toolchange (exits the load/unload filament stage of the Chameleon)
 
 **Debugging/Internal Use G-Codes:**
 - `UPDATE_CHAMELEON_SENSOR` Updates the Chameleon's filament sensors and saves the value internally
