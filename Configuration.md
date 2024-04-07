@@ -1,5 +1,19 @@
 # Configuration
 
+**Pin Configuration:**
+If you **didn't** use a relay to connect your 3DChameleon to your Raspberry Pi, make sure there's a `!` in front of the `host: gpioXX` in your `[output_pin]` configuration (`3dchameleon.cfg`) 
+
+Example:
+```
+[output_pin 3dchameleon]
+pin: host: gpio18
+```
+turns into 
+```
+[output_pin 3dchameleon]
+pin: !host: gpio18 # <-- Notice the ! in front of host
+```
+
 **Configuration Options:**
 - `filament_sensor_name`: The name of the primary filament sensor in your printer. It should be located between the chameleon's splitter and your printer's extruder.
 - `filament_sensor_type`: The type of filament sensor used. Usually a `filament_switch_sensor`
