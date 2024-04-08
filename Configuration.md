@@ -3,6 +3,26 @@
 **Pin Configuration:**
 If you **didn't** use a relay to connect your 3DChameleon to your Raspberry Pi, make sure there's a `!` in front of the `host: gpioXX` in your `[output_pin]` configuration (`3dchameleon.cfg`) 
 
+**Filament Sensor Configuration:**
+This plugin relies on temporarily disabling the filament sensor behavior. Follow these steps to setup your filaments sensor with this plugin.
+1. Set `pause_on_runout: False`
+2. Change your `runout_gcode` and `insert_gcode` as follows. Example:
+```
+runout_gcode:
+    M117 Filament Runout Detected!
+    PAUSE
+```
+Turns into:
+```
+runout_gcode:
+    {% set saved = printer.save_variables.variables %}
+    {% if saved.efsensor %}
+    M117 Filament Runout Detected!
+    PAUSE
+    {% endif %}
+```
+
+
 Example:
 ```
 [output_pin 3dchameleon]
