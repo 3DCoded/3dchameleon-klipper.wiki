@@ -9,10 +9,21 @@
 - `PRESS_CHAMELEON DURATION=` Presses the chameleon pin for the provided `DURATION`
 - `PULSE_CHAMELEON PULSES=` Pulses the chameleon pin for the duration `PULSES * pulse_time` (`pulse_time` was set in [Configuration](https://github.com/3DCoded/3dchameleon-klipper/wiki/Configuration))
 - `RESET_CHAMELEON` Rapidly pulses the chameleon pin twice to reset the state to be ready for a toolchange (exits the load/unload filament stage of the Chameleon)
+- `TIP_SHAPING TEMP= STAGES=` Runs tip shaping using the default 3DChameleon method, then heats to `TEMP`. See below for information on `STAGES`
 
 **Debugging/Internal Use G-Codes:**
 - `UPDATE_CHAMELEON_SENSOR` Updates the Chameleon's filament sensors and saves the value internally
 - `QUERY_CHAMELEON_SENSOR` Queries the Chameleon's filament sensors, output in the form of `[x,x,x,x,x]`, where `x=1` means filament present, and `x=0` means filament not present. This returns a list in preparation for multiple filament sensor support.
+
+**TIP_SHAPING STAGES=:**
+- `STAGES=1` Cool to 180, do full tip shaping, then heat to `TEMP`
+- `STAGES=2` Cool to 180, then 165, do tip shaping, then heat to `TEMP`
+- `STAGES=3` Cool to 180, then 165, then 155, do tip shaping, then heat to `TEMP`
+- `STAGES=4` Default behavior. Cool to 180, then 165, then 155, then 150, do tip shaping, then heat to `TEMP`
+
+**NOTE** that smaller tip shaping moves may be executed between temperature increments.
+
+
 
 **How UNLOAD_CHAMELEON works:**
 1. "Press" the Chameleon relay pin
