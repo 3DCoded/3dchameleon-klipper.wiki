@@ -3,5 +3,19 @@
 1. In PrusaSlicer, go to `Printer Settings` -> `General` -> `Capabilities` -> `Extruders`, and set it to 4
 2. Enable the `Single Extruder Multi Material` checkbox
 <img width="1156" alt="Screenshot 2024-05-06 at 4 34 26 PM" src="https://github.com/3DCoded/3dchameleon-klipper/assets/69043333/dc90da36-7c19-4279-bd9d-8fe929b1f354">
-3. On the left sidebar, go to `Custom G-Code` -> `Start G-Code`
-4. 
+
+3. In your Klipper `PRINT_START` macro, add the following **BEFORE** your purge line:
+```
+RESET_CHAMELEON
+G4 P1000
+PULSE_CHAMELEON PULSES=7
+G4 P1000
+PULSE_CHAMELEON PULSES={params.INITIAL_EXTRUDER+1}
+LOAD_CHAMELEON
+SET_CHAMELEON_STATE P={params.INITIAL_EXTRUDER} L=-1
+G1 E65 F1000; Change this to your extruder to hotend distance
+```
+4. Back in PrusaSlicer, in `Custom G-Code` -> `Start G-Code`, pass the parameter `INITIAL_EXTRUDER` to your `PRINT_START` macro:
+```
+PRINT_START other_parameters... INITIAL_EXTRUDER=[initial_extruder]
+```
