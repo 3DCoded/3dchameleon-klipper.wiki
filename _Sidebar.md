@@ -14,7 +14,7 @@
 
 [3dchameleon.cfg](https://github.com/3DCoded/3dchameleon-klipper/wiki/3dchameleon.cfg)
 
-[Slicer Setup]()
+[Slicer Setup](https://github.com/3DCoded/3dchameleon-klipper/wiki/Slicer-Setup)
 
 **Deprecated:**
 
