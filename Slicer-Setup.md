@@ -19,3 +19,22 @@ G1 E65 F1000; Change this to your extruder to hotend distance
 ```
 PRINT_START other_parameters... INITIAL_EXTRUDER=[initial_extruder]
 ```
+5. In your Klipper `PRINT_END` macro, add the following **BEFORE** your printer cools down:
+```
+{% set saved = printer.save_variables.variables %}
+{% set p = saved.prev_ext %}
+QUICK_TIP_SHAPING MOVES=3; change this to however any moves works for your filaments
+PULSE_CHAMELEON PULSES=6
+UNLOAD_CHAMELEON TOOL={p}
+```
+6. Back in PrusaSlicer, in your `Tool Change G-Code` section, put the following:
+```
+SET_CHAMELEON_STATE L={layer_num}
+{if previous_extruder > -1}
+QUICK_TIP_SHAPING MOVES=[filament_loading_speed_start[previous_extruder]]
+{endif}
+T{next_extruder}
+SET_CHAMELEON_STATE P={next_extruder}
+```
+7. In `Single Extruder MM Setup`, set all the fields **EXCEPT** `Purging Volume` to 0
+8. Optionally, enable `High extruder current on filament swap`
