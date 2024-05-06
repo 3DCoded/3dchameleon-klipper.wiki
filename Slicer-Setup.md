@@ -43,3 +43,6 @@ SET_CHAMELEON_STATE P={next_extruder}
 9. In `Filament Settings` -> `Advanced` -> `Toolchange Parameters with single extruder MM printers`, set all the values to 0 **EXCEPT** `Purge Volume Multiplier`
 10. Open `Ramming settings...` and set `Total ramming time (s)` to 0, then hit `OK`
 11. For each of your filament presets, set your `Loading speed at the start` to however many `MOVES` works for your filament with `QUICK_TIP_SHAPING`
+
+<img width="1144" alt="Screenshot 2024-05-06 at 5 04 44 PM" src="https://github.com/3DCoded/3dchameleon-klipper/assets/69043333/1567cac6-de48-4032-ae6a-8a861ddb4f8d">
+<img width="855" alt="Screenshot 2024-05-06 at 5 05 11 PM" src="https://github.com/3DCoded/3dchameleon-klipper/assets/69043333/1fad3abb-4fc1-4acf-a55b-d9dce635e238">
