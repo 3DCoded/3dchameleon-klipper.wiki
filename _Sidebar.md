@@ -1,3 +1,5 @@
+[Home](https://github.com/3DCoded/3dchameleon-klipper/wiki)
+
 **Quickstart:**
 
 [Initial Setup](https://github.com/3DCoded/3dchameleon-klipper/wiki/Initial-Setup)
