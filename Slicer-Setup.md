@@ -38,3 +38,4 @@ SET_CHAMELEON_STATE P={next_extruder}
 ```
 7. In `Single Extruder MM Setup`, set all the fields **EXCEPT** `Purging Volume` to 0
 8. Optionally, enable `High extruder current on filament swap`
+<img width="1145" alt="Screenshot 2024-05-06 at 4 59 03 PM" src="https://github.com/3DCoded/3dchameleon-klipper/assets/69043333/d8b842cf-2f1c-4968-84d9-a81bcc56e050">
