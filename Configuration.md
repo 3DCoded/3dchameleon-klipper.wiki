@@ -35,6 +35,8 @@ pin: !host: gpio18 # <-- Notice the ! in front of host
 ```
 
 **Configuration Options:**
+
+*STABLE (in main branch):*
 - `filament_sensor_name`: The name of the primary filament sensor in your printer. It should be located between the chameleon's splitter and your printer's extruder.
 - `filament_sensor_type`: The type of filament sensor used. Usually a `filament_switch_sensor`
 - `pin`: The name of the `output_pin` the relay is connected to. See [wiring]()
@@ -44,9 +46,15 @@ pin: !host: gpio18 # <-- Notice the ! in front of host
 - `max_load_time`: The maximum time the Chameleon is allowed to try to load the filament before the filament sensor triggers. Example: `max_load_time: 5` If the Chameleon loads for more than 5 seconds, and the filament sensor doesn't read any filament present, the print is paused.
 - `pulse_time`: The time it takes to pulse the Chameleon (usually 0.5)
 
+*EXPERIMENTAL (in dev branch):*
+- `clippy`: Whether or not an Auto3DClippy is used. This will impact unloading behavior as described in [Utility G-Codes](https://github.com/3DCoded/3dchameleon-klipper/wiki/Utility-G%E2%80%90Codes). This can be set to `true` or `false`
+- `clippy_distance`: The distance filament should be loaded after running the Auto3DClippy to pull it in enough so that the filament sensor no longer detects filament.
+
 **Default Configuration:**
 ```
 [3dchameleon]
+clippy: false
+clippy_distance: 40
 filament_sensor_name: fsensor
 filament_sensor_type: filament_switch_sensor
 pin: 3dchameleon

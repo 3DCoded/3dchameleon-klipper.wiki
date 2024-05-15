@@ -25,25 +25,34 @@
 
 
 
-**How UNLOAD_CHAMELEON works:**
-1. "Press" the Chameleon relay pin
+**How UNLOAD_CHAMELEON works WITHOUT Auto3DClippy:**
+1. "Press" the Chameleon pin
 2. Check if filament detected for `TOOL`
 3. Run `UPDATE_CHAMELEON_SENSOR`
 4. Check if more than `max_unload_time` has elapsed. If so, skip remaining steps and unload failed
 5. Wait 0.25s with `G4 P250`
+
+EXPERIMENTAL: Step 5 will use `G1 E-10 F2400` instead of `G4 P250` to wait 0.25s
+
 6. Repeat steps 2-5 until filament is not detected for `TOOL`
 7. Wait another `unload_time` with `G4 P` with `unload_time * 1000`
-8. "Release" the Chameleon relay pin
+8. "Release" the Chameleon pin
+
+**How UNLOAD_CHAMELEON works WITH Auto3DClippy (Experimental in dev branch):**
+1. "Press" the Chameleon pin
+2. Load filament `clippy_distance` at 40mm/s
+3. Wait `unload_time` with `G4 P` with `unload_time * 1000`
+3. "Release" the Chameleon pin
 
 **How LOAD_CHAMELEON works:**
-1. "Press" the Chameleon relay pin
+1. "Press" the Chameleon pin
 2. Check if filament detected for `TOOL`
 3. Run `UPDATE_CHAMELEON_SENSOR`
 4. Check if more than `max_load_time` has elapsed. If so, skip remaining steps and load failed
 5. Wait 0.25s with `G4 P250`
 6. Repeat steps 2-5 until filament is detected
 7. Wait another `load_time` with `G4 P` with `load_time * 1000`
-8. "Release" the Chameleon relay pin
+8. "Release" the Chameleon pin
 
 **On Unload/Load Failed**
 1. "Release" the Chameleon relay pin
