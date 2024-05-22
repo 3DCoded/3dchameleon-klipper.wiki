@@ -1,6 +1,6 @@
 Welcome to the 3dchameleon-klipper wiki!
 
-### This Wiki is still under construction! Some pages may be incomplete or missing for now. If you have a question or an idea on how to improve the wiki, please open an issue.
+### This Wiki is being moved [here](https://3dcoded.github.io/3dchameleon-klipper/)
 
 **Table of Contents:**
 * [Wiring](https://github.com/3DCoded/3dchameleon-klipper/wiki/Wiring)
